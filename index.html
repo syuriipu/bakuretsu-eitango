@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!--
+    The base href is replaced by the `--base-href` argument of `flutter build`.
+    For GitHub Pages at https://<user>.github.io/tangotyou/ build with:
+      flutter build web --release --base-href /tangotyou/
+  -->
+  <base href="/bakuretsu-eitango/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="英単語カードをスワイプして、Gをぶっ飛ばす爽快単語帳。やる気がない日は、たった5語で世界を救える。">
+  <meta name="theme-color" content="#6240c1">
+
+  <!-- Link previews (LINE, Discord, X, Slack). After publishing, an absolute
+       URL for og:image is more reliable, e.g.
+       https://<user>.github.io/tangotyou/og-image.png -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ば・く・れ・つ♡英単語">
+  <meta property="og:description" content="英単語カードをスワイプして、Gをぶっ飛ばす爽快単語帳。">
+  <meta property="og:image" content="https://syuriipu.github.io/bakuretsu-eitango/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- iOS meta tags & icons -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ばくれつ英単語">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png"/>
+
+  <title>ば・く・れ・つ♡英単語</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body { margin: 0; height: 100%; background: #fff5df; }
+    #loading {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 14px;
+      background: #fff5df; color: #292043; z-index: 10;
+      font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP",
+        "Yu Gothic", "Meiryo", sans-serif;
+      transition: opacity .25s ease;
+    }
+    #loading.done { opacity: 0; pointer-events: none; }
+    #loading .logo { color: #6240c1; font-weight: 900; font-size: 26px; letter-spacing: .04em; }
+    #loading .bug { width: 112px; height: 112px; animation: hop .7s ease-in-out infinite; }
+    #loading .shadow {
+      width: 64px; height: 10px; border-radius: 50%; background: rgba(41, 32, 67, .18);
+      margin-top: -10px; animation: squash .7s ease-in-out infinite;
+    }
+    #loading .label { font-weight: 800; font-size: 15px; }
+    #loading .dots::after { content: ""; animation: dots 1.2s steps(4) infinite; }
+    @keyframes hop {
+      0%, 100% { transform: translateY(0) scale(1.06, .94); }
+      50% { transform: translateY(-18px) scale(.96, 1.04); }
+    }
+    @keyframes squash { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.7); opacity: .6; } }
+    @keyframes dots {
+      0% { content: ""; } 25% { content: "・"; } 50% { content: "・・"; } 75% { content: "・・・"; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #loading .bug, #loading .shadow, #loading .dots::after { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Shown while the app and its fonts download; removed on the first frame. -->
+  <div id="loading" role="status" aria-live="polite">
+    <div class="logo">ば・く・れ・つ♡英単語</div>
+    <svg class="bug" viewBox="-50 -56 100 100" aria-hidden="true">
+      <g stroke="#292043" stroke-width="4" stroke-linecap="round" fill="none">
+        <path d="M-12 -22 C-14.7 -36 -20 -41.7 -29 -41"/>
+        <path d="M12 -22 C14.7 -36 20 -41.7 29 -41"/>
+        <path d="M-23 -9 L-39 -4 M-23 3 L-39 8 M-23 15 L-39 20"/>
+        <path d="M23 -9 L39 -4 M23 3 L39 8 M23 15 L39 20"/>
+      </g>
+      <circle cx="-29" cy="-41" r="3" fill="#292043"/>
+      <circle cx="29" cy="-41" r="3" fill="#292043"/>
+      <ellipse cx="0" cy="0" rx="35" ry="28.5" fill="#292043"/>
+      <ellipse cx="0" cy="0" rx="32" ry="25.5" fill="#a080f1"/>
+      <ellipse cx="-12" cy="-4" rx="8.5" ry="11" fill="#fff8ec"/>
+      <ellipse cx="12" cy="-4" rx="8.5" ry="11" fill="#fff8ec"/>
+      <circle cx="-10" cy="-5" r="4.5" fill="#292043"/>
+      <circle cx="10" cy="-5" r="4.5" fill="#292043"/>
+      <ellipse cx="-21" cy="11" rx="5" ry="2.5" fill="#ffa7be"/>
+      <ellipse cx="21" cy="11" rx="5" ry="2.5" fill="#ffa7be"/>
+      <ellipse cx="0" cy="12" rx="4" ry="2" fill="#292043"/>
+    </svg>
+    <div class="shadow"></div>
+    <div class="label">出撃準備中<span class="dots"></span></div>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var loading = document.getElementById('loading');
+      if (!loading) return;
+      loading.classList.add('done');
+      setTimeout(function () { loading.remove(); }, 300);
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
